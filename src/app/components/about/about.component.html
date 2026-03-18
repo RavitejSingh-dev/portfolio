@@ -1,0 +1,31 @@
+<section id="about">
+  <div class="container">
+    <h2 class="section-title">ABOUT.exe</h2>
+
+    <div class="about-grid">
+      <div class="bio">
+        <p>
+          Senior Web Developer with over 9 years of hands-on experience building
+          enterprise-grade web applications. Specialized in Angular (versions 2–17),
+          with deep expertise in reactive architectures, real-time communication systems,
+          and progressive web apps.
+        </p>
+        <p>
+          From building India's first GST-ready cloud accounting platform to architecting
+          enterprise WebRTC PBX systems, I deliver scalable, performant solutions that
+          solve real business problems. Currently based in Canberra, Australia, and open
+          to new opportunities globally.
+        </p>
+      </div>
+
+      <div class="stats">
+        @for (stat of stats; track stat.label) {
+          <div class="stat-block">
+            <span class="stat-value">{{ stat.value }}</span>
+            <span class="stat-label">{{ stat.label }}</span>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

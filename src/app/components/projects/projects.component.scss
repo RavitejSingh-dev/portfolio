@@ -1,0 +1,142 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.project-card {
+  border: 1px solid rgba($neon-orange, 0.15);
+  background: rgba($bg-card, 0.5);
+  overflow: hidden;
+  transition: all 0.3s;
+
+  &:hover {
+    border-color: $neon-orange;
+    @include neon-box-glow($neon-orange, 10px);
+
+    .card-image {
+      border-bottom-color: $neon-orange;
+
+      .placeholder-text {
+        @include neon-glow($neon-orange, 10px);
+      }
+    }
+  }
+}
+
+.card-image {
+  height: 160px;
+  background: linear-gradient(135deg, rgba($bg-charcoal, 0.8), rgba($bg-deep-black, 0.9));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba($text-dim, 0.15);
+  transition: border-color 0.3s;
+
+  .placeholder-text {
+    font-family: $font-heading;
+    font-size: 1.2rem;
+    color: $text-dim;
+    letter-spacing: 4px;
+    transition: text-shadow 0.3s;
+  }
+}
+
+.card-body {
+  padding: 24px;
+}
+
+.project-name {
+  font-family: $font-heading;
+  font-size: 1.1rem;
+  color: $neon-orange;
+  @include neon-glow($neon-orange, 4px);
+  margin-bottom: 6px;
+}
+
+.project-meta {
+  font-family: $font-heading;
+  font-size: 0.7rem;
+  color: $text-dim;
+  letter-spacing: 1px;
+  display: block;
+  margin-bottom: 14px;
+
+  .sep {
+    color: $neon-green;
+    margin: 0 4px;
+  }
+}
+
+.project-desc {
+  font-size: 0.85rem;
+  color: $text-secondary;
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.tag {
+  font-family: $font-heading;
+  font-size: 0.65rem;
+  color: $neon-cyan;
+  border: 1px solid rgba($neon-cyan, 0.3);
+  padding: 3px 10px;
+  letter-spacing: 1px;
+  transition: all 0.2s;
+
+  &:hover {
+    border-color: $neon-cyan;
+    @include neon-box-glow($neon-cyan, 4px);
+  }
+}
+
+.visit-btn {
+  font-family: $font-heading;
+  font-size: 0.8rem;
+  color: $neon-green;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-decoration: none;
+  display: inline-block;
+
+  &:hover {
+    @include neon-glow($neon-green, 6px);
+  }
+
+  &.disabled {
+    color: $text-dim;
+    cursor: default;
+
+    &:hover {
+      text-shadow: none;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}

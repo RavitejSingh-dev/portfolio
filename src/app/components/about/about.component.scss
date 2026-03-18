@@ -1,0 +1,78 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 60px;
+  align-items: start;
+}
+
+.bio {
+  p {
+    color: $text-secondary;
+    font-size: 0.95rem;
+    margin-bottom: 20px;
+    line-height: 1.8;
+
+    &:first-child::before {
+      content: '> ';
+      color: $neon-orange;
+      font-family: $font-heading;
+    }
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.stat-block {
+  border: 1px solid rgba($neon-orange, 0.3);
+  padding: 20px;
+  text-align: center;
+  background: rgba($bg-card, 0.5);
+  transition: all 0.3s;
+
+  &:hover {
+    @include neon-box-glow($neon-orange, 8px);
+    border-color: $neon-orange;
+  }
+}
+
+.stat-value {
+  display: block;
+  font-family: $font-heading;
+  font-size: 1.8rem;
+  color: $neon-orange;
+  @include neon-glow($neon-orange, 6px);
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  display: block;
+  font-family: $font-heading;
+  font-size: 0.7rem;
+  color: $text-secondary;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+}

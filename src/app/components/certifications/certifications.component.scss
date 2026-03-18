@@ -1,0 +1,86 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.empty-state {
+  border: 1px solid rgba($text-dim, 0.15);
+  padding: 40px;
+  background: rgba($bg-card, 0.3);
+  font-family: $font-heading;
+  max-width: 600px;
+}
+
+.empty-line {
+  font-size: 0.85rem;
+  color: $text-secondary;
+  margin-bottom: 12px;
+
+  .prompt {
+    color: $neon-orange;
+  }
+}
+
+.empty-result {
+  font-size: 0.8rem;
+  color: $text-dim;
+  letter-spacing: 1px;
+}
+
+.cursor {
+  color: $neon-green;
+  animation: blink 1s step-end infinite;
+  font-size: 1rem;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+// Future cert cards
+.cert-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.cert-card {
+  border: 1px solid rgba($neon-cyan, 0.2);
+  padding: 24px;
+  background: rgba($bg-card, 0.4);
+  transition: all 0.3s;
+
+  &:hover {
+    @include neon-box-glow($neon-cyan, 8px);
+    border-color: $neon-cyan;
+  }
+
+  h3 {
+    font-family: $font-heading;
+    color: $neon-cyan;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .issuer,
+  .date {
+    display: block;
+    font-size: 0.8rem;
+    color: $text-secondary;
+  }
+
+  .date {
+    color: $text-dim;
+    margin-top: 4px;
+  }
+}

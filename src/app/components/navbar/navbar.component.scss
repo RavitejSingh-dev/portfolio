@@ -1,0 +1,141 @@
+@use 'variables' as *;
+
+nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  padding: 16px 0;
+  transition: background 0.3s, padding 0.3s, backdrop-filter 0.3s;
+
+  &.scrolled {
+    background: rgba(8, 8, 8, 0.85);
+    backdrop-filter: blur(12px);
+    padding: 10px 0;
+    border-bottom: 1px solid rgba($neon-orange, 0.15);
+  }
+}
+
+.nav-container {
+  @include container;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-family: $font-heading;
+  font-size: 1.4rem;
+  color: $neon-orange;
+  cursor: pointer;
+  letter-spacing: 2px;
+  @include neon-glow($neon-orange, 6px);
+
+  .bracket {
+    color: $text-dim;
+  }
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 8px;
+
+  li a {
+    font-family: $font-heading;
+    font-size: 0.85rem;
+    color: $text-secondary;
+    cursor: pointer;
+    padding: 6px 12px;
+    letter-spacing: 1px;
+    transition: color 0.2s, text-shadow 0.2s;
+    white-space: nowrap;
+
+    .bracket {
+      color: $text-dim;
+      transition: color 0.2s;
+    }
+
+    &:hover,
+    &.active {
+      color: $neon-orange;
+      @include neon-glow($neon-orange, 4px);
+
+      .bracket {
+        color: $neon-orange;
+      }
+    }
+  }
+}
+
+// === HAMBURGER ===
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  z-index: 10001;
+
+  span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: $neon-orange;
+    transition: transform 0.3s, opacity 0.3s;
+  }
+
+  &.open {
+    span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+    span:nth-child(2) { opacity: 0; }
+    span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+  }
+}
+
+// === MOBILE OVERLAY ===
+.mobile-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(8, 8, 8, 0.95);
+  z-index: 9998;
+}
+
+// === RESPONSIVE ===
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 24px;
+    background: rgba(8, 8, 8, 0.98);
+    z-index: 10000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+
+    &.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    li a {
+      font-size: 1.3rem;
+      padding: 12px 24px;
+    }
+  }
+}

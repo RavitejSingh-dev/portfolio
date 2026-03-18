@@ -1,0 +1,29 @@
+<section id="contact">
+  <div class="container">
+    <h2 class="section-title">CONTACT.exe</h2>
+
+    <div class="contact-info">
+      <div class="contact-line">
+        <span class="label">EMAIL</span>
+        <span class="separator">::</span>
+        <a [href]="'mailto:' + email">{{ email }}</a>
+      </div>
+      <div class="contact-line">
+        <span class="label">LINKEDIN</span>
+        <span class="separator">::</span>
+        <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">{{ linkedinDisplay }}</a>
+      </div>
+      <div class="contact-line">
+        <span class="label">LOCATION</span>
+        <span class="separator">::</span>
+        <span class="value">CANBERRA, AU <span class="note">// OPEN TO RELOCATE</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>&copy; {{ currentYear }} RAVITEJ <span class="sep">//</span> ALL RIGHTS RESERVED <span class="sep">//</span> ravitejsingh.com</p>
+  </div>
+</footer>

@@ -1,0 +1,61 @@
+// === GLITCH TEXT EFFECT ===
+@keyframes glitch-1 {
+  0% { clip-path: inset(40% 0 61% 0); transform: translate(-2px, 2px); }
+  20% { clip-path: inset(92% 0 1% 0); transform: translate(1px, -1px); }
+  40% { clip-path: inset(43% 0 1% 0); transform: translate(-1px, 3px); }
+  60% { clip-path: inset(25% 0 58% 0); transform: translate(3px, 1px); }
+  80% { clip-path: inset(54% 0 7% 0); transform: translate(-3px, -2px); }
+  100% { clip-path: inset(58% 0 43% 0); transform: translate(2px, -3px); }
+}
+
+@keyframes glitch-2 {
+  0% { clip-path: inset(65% 0 13% 0); transform: translate(3px, -1px); }
+  20% { clip-path: inset(15% 0 62% 0); transform: translate(-3px, 2px); }
+  40% { clip-path: inset(79% 0 2% 0); transform: translate(2px, 1px); }
+  60% { clip-path: inset(2% 0 78% 0); transform: translate(-1px, -3px); }
+  80% { clip-path: inset(35% 0 45% 0); transform: translate(1px, 2px); }
+  100% { clip-path: inset(8% 0 79% 0); transform: translate(-2px, 1px); }
+}
+
+.glitch {
+  position: relative;
+  display: inline-block;
+
+  &::before,
+  &::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+
+  &::before {
+    color: #ff006e;
+    animation: glitch-1 3s infinite linear alternate-reverse;
+    z-index: -1;
+  }
+
+  &::after {
+    color: #00e5cc;
+    animation: glitch-2 2.5s infinite linear alternate-reverse;
+    z-index: -1;
+  }
+}
+
+// === GLITCH FLASH ON HOVER (for cards) ===
+@keyframes glitch-flash {
+  0% { opacity: 1; }
+  10% { opacity: 0.8; transform: translate(-2px, 1px); }
+  20% { opacity: 1; transform: translate(1px, -1px); }
+  30% { opacity: 0.9; transform: translate(0); }
+  100% { opacity: 1; transform: translate(0); }
+}
+
+.glitch-hover {
+  &:hover {
+    animation: glitch-flash 0.3s ease;
+  }
+}

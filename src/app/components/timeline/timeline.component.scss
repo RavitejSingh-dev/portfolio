@@ -1,0 +1,200 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.timeline {
+  position: relative;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 0;
+}
+
+.spine {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    $neon-orange 10%,
+    $neon-orange 90%,
+    transparent
+  );
+  box-shadow: 0 0 8px $neon-orange, 0 0 16px rgba($neon-orange, 0.3);
+  transform: translateX(-50%);
+}
+
+.timeline-entry {
+  position: relative;
+  width: 50%;
+  padding: 20px 0;
+  cursor: pointer;
+
+  &.left {
+    left: 0;
+    padding-right: 50px;
+
+    .card {
+      text-align: right;
+    }
+
+    .dot {
+      right: -7px;
+    }
+  }
+
+  &.right {
+    left: 50%;
+    padding-left: 50px;
+
+    .dot {
+      left: -7px;
+    }
+  }
+}
+
+.dot {
+  position: absolute;
+  top: 28px;
+  width: 14px;
+  height: 14px;
+  background: $bg-deep-black;
+  border: 2px solid $neon-orange;
+  border-radius: 0;
+  z-index: 2;
+  box-shadow: 0 0 8px $neon-orange;
+  transition: all 0.3s;
+
+  .expanded & {
+    background: $neon-orange;
+    box-shadow: 0 0 16px $neon-orange;
+  }
+}
+
+.card {
+  border: 1px solid rgba($neon-orange, 0.2);
+  padding: 24px;
+  background: rgba($bg-card, 0.6);
+  transition: all 0.3s;
+
+  &:hover {
+    border-color: $neon-orange;
+    @include neon-box-glow($neon-orange, 6px);
+  }
+
+  .expanded & {
+    border-color: $neon-orange;
+    @include neon-box-glow($neon-orange, 10px);
+  }
+}
+
+.card-header {
+  .period {
+    font-family: $font-heading;
+    font-size: 0.7rem;
+    color: $neon-green;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .company {
+    font-family: $font-heading;
+    font-size: 1.1rem;
+    color: $neon-orange;
+    @include neon-glow($neon-orange, 4px);
+    margin-bottom: 4px;
+  }
+
+  .role {
+    font-family: $font-body;
+    font-size: 0.8rem;
+    color: $text-secondary;
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .project {
+    font-family: $font-heading;
+    font-size: 0.75rem;
+    color: $text-dim;
+    letter-spacing: 1px;
+  }
+}
+
+.card-details {
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid rgba($text-dim, 0.2);
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  li {
+    font-size: 0.8rem;
+    color: $text-secondary;
+    line-height: 1.6;
+
+    &::before {
+      content: '> ';
+      color: $neon-green;
+      font-family: $font-heading;
+    }
+  }
+}
+
+.expand-hint {
+  display: block;
+  font-family: $font-heading;
+  font-size: 0.7rem;
+  color: $text-dim;
+  letter-spacing: 1px;
+  margin-top: 12px;
+  transition: color 0.2s;
+
+  .card:hover & {
+    color: $neon-cyan;
+  }
+}
+
+@media (max-width: 768px) {
+  .spine {
+    left: 20px;
+  }
+
+  .timeline-entry {
+    width: 100%;
+    padding-left: 50px !important;
+    padding-right: 0 !important;
+
+    &.left,
+    &.right {
+      left: 0;
+
+      .card {
+        text-align: left;
+      }
+
+      .dot {
+        left: 13px;
+        right: auto;
+      }
+    }
+  }
+}

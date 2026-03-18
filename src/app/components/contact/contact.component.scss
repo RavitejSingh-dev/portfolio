@@ -1,0 +1,80 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 600px;
+}
+
+.contact-line {
+  font-family: $font-heading;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+
+  .label {
+    color: $neon-orange;
+    letter-spacing: 2px;
+    min-width: 100px;
+  }
+
+  .separator {
+    color: $text-dim;
+  }
+
+  a {
+    color: $neon-cyan;
+    transition: all 0.2s;
+    letter-spacing: 1px;
+    text-decoration: none;
+
+    &:hover {
+      @include neon-glow($neon-cyan, 8px);
+    }
+  }
+
+  .value {
+    color: $text-secondary;
+    letter-spacing: 1px;
+  }
+
+  .note {
+    color: $neon-green;
+    font-size: 0.8rem;
+  }
+}
+
+footer {
+  border-top: 1px solid rgba($text-dim, 0.15);
+  padding: 30px 0;
+  position: relative;
+  z-index: 1;
+
+  p {
+    font-family: $font-heading;
+    font-size: 0.75rem;
+    color: $text-dim;
+    text-align: center;
+    letter-spacing: 2px;
+  }
+
+  .sep {
+    color: rgba($neon-orange, 0.4);
+    margin: 0 6px;
+  }
+}

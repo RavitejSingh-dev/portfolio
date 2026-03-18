@@ -1,0 +1,122 @@
+@use 'variables' as *;
+@use 'animations';
+@use 'glitch';
+
+// === RESET ===
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-body;
+  background-color: $bg-deep-black;
+  color: $text-primary;
+  overflow-x: hidden;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+
+// === ANIMATED GRID BACKGROUND ===
+body::before {
+  content: '';
+  position: fixed;
+  top: -40px;
+  left: -40px;
+  width: calc(100% + 80px);
+  height: calc(100% + 80px);
+  background-image:
+    linear-gradient(rgba(255, 69, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 69, 0, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  z-index: 0;
+  pointer-events: none;
+  animation: grid-move 8s linear infinite;
+}
+
+// === CRT SCANLINES OVERLAY ===
+body::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  z-index: 9998;
+  pointer-events: none;
+}
+
+// === GLOBAL TYPOGRAPHY ===
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-heading;
+  font-weight: 400;
+  letter-spacing: 1px;
+}
+
+a {
+  color: $neon-cyan;
+  text-decoration: none;
+  transition: color 0.2s, text-shadow 0.2s;
+
+  &:hover {
+    @include neon-glow($neon-cyan, 6px);
+  }
+}
+
+::selection {
+  background: rgba($neon-orange, 0.4);
+  color: $text-primary;
+}
+
+// === SCROLLBAR ===
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: $bg-deep-black;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $neon-orange;
+  border-radius: 0;
+}
+
+// === SECTION WRAPPER ===
+section {
+  position: relative;
+  z-index: 1;
+  padding: $section-padding;
+}
+
+// === SECTION DIVIDERS ===
+.section-divider {
+  font-family: $font-heading;
+  color: $text-dim;
+  font-size: 0.85rem;
+  letter-spacing: 3px;
+  text-align: center;
+  padding: 20px 0;
+  position: relative;
+  z-index: 1;
+
+  &::before {
+    content: '> ';
+    color: $neon-orange;
+  }
+}

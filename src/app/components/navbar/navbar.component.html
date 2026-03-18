@@ -1,0 +1,31 @@
+<nav [class.scrolled]="isScrolled()">
+  <div class="nav-container">
+    <div class="logo" (click)="scrollTo('hero')">
+      <span class="bracket">[</span>RS<span class="bracket">]</span>
+    </div>
+
+    <ul class="nav-links" [class.open]="mobileMenuOpen()">
+      @for (link of navLinks; track link.target) {
+        <li>
+          <a
+            (click)="scrollTo(link.target)"
+            [class.active]="activeSection() === link.target"
+          >
+            <span class="bracket">[</span>{{ link.label }}<span class="bracket">]</span>
+          </a>
+        </li>
+      }
+    </ul>
+
+    <button class="hamburger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen()">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile overlay -->
+@if (mobileMenuOpen()) {
+  <div class="mobile-overlay" (click)="mobileMenuOpen.set(false)"></div>
+}

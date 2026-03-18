@@ -1,0 +1,103 @@
+@use 'variables' as *;
+@use 'animations';
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 0 24px;
+  position: relative;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+}
+
+h1 {
+  font-family: $font-heading;
+  font-size: clamp(2.5rem, 8vw, 5rem);
+  letter-spacing: 6px;
+  margin-bottom: 24px;
+  line-height: 1.1;
+
+  .ravi {
+    color: $neon-orange;
+    @include neon-glow($neon-orange, 15px);
+  }
+
+  .tej {
+    color: $neon-cyan;
+    @include neon-glow($neon-cyan, 15px);
+  }
+}
+
+.subtitle {
+  font-family: $font-heading;
+  font-size: clamp(0.75rem, 2vw, 1rem);
+  color: $text-secondary;
+  letter-spacing: 3px;
+  margin-bottom: 48px;
+
+  .separator {
+    color: $neon-green;
+    margin: 0 4px;
+  }
+}
+
+.cursor {
+  color: $neon-green;
+  animation: blink 1s step-end infinite;
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  font-family: $font-heading;
+  font-size: 0.95rem;
+  padding: 14px 28px;
+  cursor: pointer;
+  letter-spacing: 2px;
+  text-decoration: none;
+  transition: all 0.2s;
+  background: transparent;
+
+  &.primary {
+    color: $neon-orange;
+    border: 1px solid $neon-orange;
+    @include neon-box-glow($neon-orange, 6px);
+
+    &:hover {
+      background: rgba($neon-orange, 0.1);
+      @include neon-box-glow($neon-orange, 14px);
+    }
+  }
+
+  &.secondary {
+    color: $neon-cyan;
+    border: 1px solid $neon-cyan;
+    @include neon-box-glow($neon-cyan, 6px);
+
+    &:hover {
+      background: rgba($neon-cyan, 0.1);
+      @include neon-box-glow($neon-cyan, 14px);
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .subtitle {
+    .separator {
+      display: block;
+      visibility: hidden;
+      height: 4px;
+    }
+  }
+}

@@ -1,0 +1,33 @@
+<section id="skills">
+  <div class="container">
+    <h2 class="section-title">SKILLS.exe</h2>
+
+    <div class="skills-grid">
+      @for (category of categories; track category.title) {
+        <div class="skill-category">
+          <h3 class="category-title" [style.color]="category.color">
+            <span class="prompt">&gt;</span> {{ category.title }}
+          </h3>
+          <div class="skill-list">
+            @for (skill of category.skills; track skill.name) {
+              <div class="skill-item">
+                <div class="skill-header">
+                  <span class="skill-name">{{ skill.name }}</span>
+                  <span class="skill-percent">{{ skill.level }}%</span>
+                </div>
+                <div class="skill-bar">
+                  <div
+                    class="skill-fill"
+                    [style.width.%]="skill.level"
+                    [style.background]="category.color"
+                    [style.box-shadow]="'0 0 8px ' + category.color"
+                  ></div>
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>
