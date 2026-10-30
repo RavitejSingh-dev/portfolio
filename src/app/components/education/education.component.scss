@@ -1,0 +1,59 @@
+@use 'variables' as *;
+
+:host {
+  display: block;
+}
+
+.container {
+  @include container;
+}
+
+.section-title {
+  @include section-header;
+}
+
+.edu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 20px;
+}
+
+.edu-card {
+  border: 1px solid rgba($neon-cyan, 0.2);
+  padding: 24px;
+  background: rgba($bg-card, 0.4);
+  transition: all 0.3s;
+
+  &:hover {
+    @include neon-box-glow($neon-cyan, 8px);
+    border-color: $neon-cyan;
+  }
+
+  .period {
+    display: block;
+    font-family: $font-heading;
+    font-size: 0.75rem;
+    color: $neon-orange;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+  }
+
+  h3 {
+    font-family: $font-heading;
+    color: $neon-cyan;
+    font-size: 1rem;
+    margin-bottom: 8px;
+  }
+
+  .institution,
+  .campus {
+    display: block;
+    font-size: 0.8rem;
+    color: $text-secondary;
+  }
+
+  .campus {
+    color: $text-dim;
+    margin-top: 4px;
+  }
+}

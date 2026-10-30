@@ -10,7 +10,7 @@ import { AboutComponent } from './components/about/about.component';
 import { SkillsComponent } from './components/skills/skills.component';
 import { TimelineComponent } from './components/timeline/timeline.component';
 import { ProjectsComponent } from './components/projects/projects.component';
-import { CertificationsComponent } from './components/certifications/certifications.component';
+import { EducationComponent } from './components/education/education.component';
 import { ContactComponent } from './components/contact/contact.component';
 
 @Component({
@@ -23,7 +23,7 @@ import { ContactComponent } from './components/contact/contact.component';
     SkillsComponent,
     TimelineComponent,
     ProjectsComponent,
-    CertificationsComponent,
+    EducationComponent,
     ContactComponent,
   ],
   templateUrl: './app.html',
@@ -40,7 +40,7 @@ export class AppComponent implements AfterViewInit, OnDestroy {
       'skills',
       'timeline',
       'projects',
-      'certifications',
+      'education',
       'contact',
     ];
 

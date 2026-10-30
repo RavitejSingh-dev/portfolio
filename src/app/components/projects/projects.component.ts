@@ -21,11 +21,11 @@ export class ProjectsComponent {
   projects: Project[] = [
     {
       name: 'RPBX WebApp',
-      company: 'Reliable PBX Corp',
-      period: '2022 — PRESENT',
+      company: 'Rapidev',
+      period: '2024 — PRESENT',
       description:
-        'Enterprise WebRTC PBX platform with calling, chat, CRM integrations, and real-time communication capabilities.',
-      techStack: ['Angular 17', 'WebRTC', 'NGRX', 'Socket.io', 'Web Workers'],
+        'WebRTC PBX platform with calling, chat, CRM integrations and real-time communication.',
+      techStack: ['Angular', 'TypeScript', 'WebRTC', 'NgRx', 'Socket.io', 'Web Workers'],
       url: 'https://app.reliablepbx.com/desktop-app/#/login',
     },
     {
@@ -33,26 +33,26 @@ export class ProjectsComponent {
       company: 'Albiorix',
       period: '2021 — 2022',
       description:
-        'Multi-brand car sales Angular platform with comprehensive buyer and seller portals for vehicle discovery and transactions.',
-      techStack: ['Angular', 'Bootstrap', 'Reactive Forms', 'REST API'],
+        'US multi-brand new and used car sales site with separate buyer and seller portals. Angular Material UI, Reactive Forms, recursive vehicle-inventory data and a stepper-driven workflow.',
+      techStack: ['Angular', 'Angular Material', 'Reactive Forms', 'NgRx', 'PWA'],
       url: 'https://www.letyouknow.com/vehicle/ucd/vehiclecriteria',
     },
     {
       name: 'LoveSmart',
       company: 'Rapidev',
-      period: '2019 — 2021',
+      period: '2024 — PRESENT',
       description:
-        "World's first IQ/EQ filtered dating progressive web app with real-time chat and intelligent matching.",
+        'IQ/EQ-filtered dating progressive web app with real-time chat and intelligent matching.',
       techStack: ['Angular', 'PWA', 'Socket.io', 'Ionic'],
       url: null,
     },
     {
       name: 'FinCOLA',
       company: 'Klive Consultancy',
-      period: '2017 — 2019',
+      period: '2013 — 2021',
       description:
-        "One of India's first GST-ready cloud accounting SaaS with invoicing, inventory, and financial reporting.",
-      techStack: ['Angular', 'Node.js', 'MySQL', 'Bootstrap'],
+        'GST-ready cloud accounting SaaS with invoicing, inventory and financial reporting. As business analyst: GST requirements, UAT on new releases and staff training.',
+      techStack: ['GST', 'Requirements', 'UAT', 'Training'],
       url: 'http://fincola.com',
     },
   ];

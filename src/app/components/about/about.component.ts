@@ -8,9 +8,9 @@ import { Component } from '@angular/core';
 })
 export class AboutComponent {
   stats = [
-    { value: '9+', label: 'YEARS EXPERIENCE' },
-    { value: '4', label: 'MAJOR PROJECTS' },
-    { value: 'ANGULAR', label: 'SPECIALIST' },
+    { value: '5', label: 'YEARS DEVELOPING' },
+    { value: '9', label: 'YEARS AS ANALYST' },
+    { value: 'ANGULAR', label: 'CORE STACK' },
     { value: 'OPEN TO', label: 'RELOCATE' },
   ];
 }
